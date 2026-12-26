@@ -1,0 +1,12 @@
+<div class="new">
+  <p class="new-title">Add <strong>{{ name }}</strong></p>
+  <p class="new-sub">What size is the container?</p>
+  {# swap:300ms keeps the size buttons in place long enough that a double tap cannot land on a level button in the list. #}
+  <form class="sizes-pick" hx-post="/spices" hx-target="#results" hx-swap="innerHTML swap:300ms" hx-on::before-request="document.getElementById('q').value = ''">
+    <input type="hidden" name="name" value="{{ name }}">
+    {% for s in ["small", "medium", "large"] %}
+    <button class="size-btn" name="size" value="{{ s }}">{{ s|capitalize }}</button>
+    {% endfor %}
+  </form>
+  <button type="button" class="cancel" hx-get="/search" hx-include="#q" hx-target="#results" hx-swap="innerHTML">Cancel</button>
+</div>

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% import "_parts.html" as parts %}
+{% set active = "spices" %}
+{% block content %}
+<h1>Spice Rack</h1>
+{{ parts.search_input() }}
+{{ parts.notice(low_count, low_view) }}
+<section id="results">
+{{ parts.spice_list(spices, low_view) }}
+</section>
+{% endblock %}

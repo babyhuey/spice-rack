@@ -1,0 +1,61 @@
+{% macro row(spice, highlight_id=None) %}
+<li id="spice-{{ spice.id }}" class="spice{% if spice.id == highlight_id %} highlight{% endif %}">
+  <div class="spice-head">
+    <button type="button" class="spice-name" hx-get="/spices/{{ spice.id }}/edit" hx-target="closest li" hx-swap="outerHTML">{{ spice.name }}</button>
+    <div class="tags">
+      {% if spice.on_list %}<span class="tag on-list">&#10003; On list</span>{% endif %}
+      <span class="tag">{{ spice.size|capitalize }}</span>
+    </div>
+  </div>
+  <form class="levels" role="group" aria-label="Level for {{ spice.name }}" hx-post="/spices/{{ spice.id }}/level" hx-target="closest li" hx-swap="outerHTML" hx-sync="this:replace">
+    {% for lv in ["full", "half", "low", "out"] %}
+    <button class="level level-{{ lv }}" name="level" value="{{ lv }}" aria-pressed="{{ 'true' if spice.level == lv else 'false' }}">{{ lv|capitalize }}</button>
+    {% endfor %}
+  </form>
+  {% if spice.level in ["low", "out"] and not spice.on_list %}
+  <button type="button" class="add-list" aria-label="Add {{ spice.name }} to list" hx-post="/spices/{{ spice.id }}/list" hx-target="closest li" hx-swap="outerHTML">Add to list</button>
+  {% endif %}
+</li>
+{% endmacro %}
+
+{% macro spice_list(spices, low_view=False, highlight_id=None, empty=True) %}
+{% if spices %}
+<ul class="spices">
+  {% for spice in spices %}{{ row(spice, highlight_id) }}{% endfor %}
+</ul>
+{% elif empty and low_view %}
+<p class="empty">Nothing running low. <a href="/">Show all spices</a></p>
+{% elif empty %}
+<p class="empty">No spices yet. Type a name above to add your first.</p>
+{% endif %}
+{% endmacro %}
+
+{% macro notice(n, low_view=False, oob=False) %}
+<div id="low-notice" class="notice" aria-live="polite"{% if oob %} hx-swap-oob="true"{% endif %}>{% if n %}<span>&#9888; {{ n }} running low</span>{% if low_view %}<a href="/">Show all</a>{% else %}<a href="/?low=1">View</a>{% endif %}{% endif %}</div>
+{% endmacro %}
+
+{% macro cart_count(n, oob=False) %}<span id="list-count"{% if oob %} hx-swap-oob="true"{% endif %}>({{ n }})</span>{% endmacro %}
+
+{% macro search_input() %}
+<input id="q" class="search" type="search" name="q" value="" placeholder="Add or find a spice..." aria-label="Add or find a spice" autocomplete="off" maxlength="80" enterkeyhint="search" hx-get="/search" hx-trigger="input delay:200ms, search" hx-target="#results" hx-swap="innerHTML">
+{% endmacro %}
+
+{% macro shopping_items(items) %}
+{# swap:300ms keeps the tapped button in place long enough that a double tap cannot land on the next item. #}
+{% if items %}
+<ul class="shopping">
+  {% for item in items %}
+  <li class="item">
+    <div class="item-text">
+      <span class="item-name">{{ item.name }}</span>
+      <span class="tag">{{ item.size|capitalize }}</span>
+    </div>
+    <button type="button" class="remove" hx-post="/list/{{ item.id }}/remove" hx-target="#shopping" hx-swap="innerHTML swap:300ms" aria-label="Remove {{ item.name }} from list">Remove</button>
+    <button type="button" class="check" hx-post="/list/{{ item.id }}/bought" hx-target="#shopping" hx-swap="innerHTML swap:300ms" aria-label="Bought {{ item.name }}">&#10003;</button>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="empty">Nothing to buy.</p>
+{% endif %}
+{% endmacro %}

@@ -1,0 +1,15 @@
+{% import "_parts.html" as parts %}
+{{ parts.spice_list(spices, low_view, empty=blank) }}
+{% if suggestions %}
+<h2 class="section-label">Add from catalog</h2>
+<ul class="suggestions">
+  {% for name in suggestions %}
+  <li><button type="button" class="suggestion" hx-get="/new?name={{ name|urlencode }}" hx-target="#results" hx-swap="innerHTML"><span>{{ name }}</span><span class="plus" aria-hidden="true">+</span></button></li>
+  {% endfor %}
+</ul>
+{% endif %}
+{% if add_name %}
+<ul class="suggestions">
+  <li><button type="button" class="suggestion" hx-get="/new?name={{ add_name|urlencode }}" hx-target="#results" hx-swap="innerHTML"><span>Add "{{ add_name }}"</span><span class="plus" aria-hidden="true">+</span></button></li>
+</ul>
+{% endif %}
