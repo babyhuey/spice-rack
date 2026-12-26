@@ -42,7 +42,7 @@ look things over.
 - Runs on a QNAP NAS through Docker Compose. New compose networks fail on
   that QNAP, so the service uses `network_mode: bridge` and publishes a port.
 - Reached on the home LAN and over Tailscale. Not exposed to the internet.
-- Code lives in its own private repo on the owner's personal GitHub account.
+- Code lives in its own repo on the owner's personal GitHub account.
 
 ## Approaches considered
 

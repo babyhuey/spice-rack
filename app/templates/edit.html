@@ -1,0 +1,22 @@
+<li id="spice-{{ spice.id }}" class="spice editing">
+  <form class="edit-form" hx-post="/spices/{{ spice.id }}" hx-target="closest li" hx-swap="outerHTML">
+    <label class="field">
+      <span>Name</span>
+      <input type="text" name="name" value="{{ spice.name }}" required maxlength="80" autocomplete="off">
+    </label>
+    <fieldset class="sizes">
+      <legend>Size</legend>
+      <div class="size-options">
+        {% for s in ["small", "medium", "large"] %}
+        <label class="size-option"><input type="radio" name="size" value="{{ s }}"{% if spice.size == s %} checked{% endif %}><span>{{ s|capitalize }}</span></label>
+        {% endfor %}
+      </div>
+    </fieldset>
+    <p id="edit-error-{{ spice.id }}" class="error" role="alert"></p>
+    <div class="edit-actions">
+      <button type="button" class="btn" hx-get="/spices/{{ spice.id }}" hx-target="closest li" hx-swap="outerHTML">Cancel</button>
+      <button type="submit" class="btn primary">Save</button>
+    </div>
+    <button type="button" class="btn danger" hx-post="/spices/{{ spice.id }}/delete" hx-confirm="Delete {{ spice.name }}?" hx-target="#results" hx-swap="innerHTML" hx-on::before-request="document.getElementById('q').value = ''">Delete</button>
+  </form>
+</li>

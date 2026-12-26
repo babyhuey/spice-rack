@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% import "_parts.html" as parts %}
+{% set active = "list" %}
+{% block title %}Shopping list{% endblock %}
+{% block content %}
+<h1>Shopping list</h1>
+<p class="hint">Tick an item when you have bought it.</p>
+<div id="shopping">
+{{ parts.shopping_items(items) }}
+</div>
+{% endblock %}
